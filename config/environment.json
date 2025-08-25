@@ -1,0 +1,168 @@
+{
+  "environments": {
+    "development": {
+      "name": "Development",
+      "description": "สภาพแวดล้อมสำหรับการพัฒนาและ unit testing",
+      "frontend": {
+        "url": "http://localhost:5173",
+        "api_base": "http://localhost:5000/api",
+        "timeout": 5000
+      },
+      "backend": {
+        "url": "http://localhost:5000",
+        "port": 5000,
+        "database": "posible_dev",
+        "timeout": 10000
+      },
+      "stripe": {
+        "publishable_key": "${STRIPE_PUBLISHABLE_KEY_DEV}",
+        "secret_key": "${STRIPE_SECRET_KEY_DEV}",
+        "webhook_secret": "${STRIPE_WEBHOOK_SECRET_DEV}",
+        "mode": "test"
+      },
+      "cloudinary": {
+        "cloud_name": "${CLOUDINARY_CLOUD_NAME_DEV}",
+        "api_key": "${CLOUDINARY_API_KEY_DEV}",
+        "api_secret": "${CLOUDINARY_API_SECRET_DEV}"
+      }
+    },
+    "staging": {
+      "name": "Staging",
+      "description": "สภาพแวดล้อมสำหรับ integration testing และ system testing",
+      "frontend": {
+        "url": "https://staging.posible.com",
+        "api_base": "https://staging-api.posible.com/api",
+        "timeout": 10000
+      },
+      "backend": {
+        "url": "https://staging-api.posible.com",
+        "port": 443,
+        "database": "posible_staging",
+        "timeout": 15000
+      },
+      "stripe": {
+        "publishable_key": "${STRIPE_PUBLISHABLE_KEY_STAGING}",
+        "secret_key": "${STRIPE_SECRET_KEY_STAGING}",
+        "webhook_secret": "${STRIPE_WEBHOOK_SECRET_STAGING}",
+        "mode": "test"
+      },
+      "cloudinary": {
+        "cloud_name": "${CLOUDINARY_CLOUD_NAME_STAGING}",
+        "api_key": "${CLOUDINARY_API_KEY_STAGING}",
+        "api_secret": "${CLOUDINARY_API_SECRET_STAGING}"
+      }
+    },
+    "production": {
+      "name": "Production",
+      "description": "สภาพแวดล้อมสำหรับ production testing และ UAT",
+      "frontend": {
+        "url": "https://posible.com",
+        "api_base": "https://api.posible.com/api",
+        "timeout": 15000
+      },
+      "backend": {
+        "url": "https://api.posible.com",
+        "port": 443,
+        "database": "posible_prod",
+        "timeout": 20000
+      },
+      "stripe": {
+        "publishable_key": "${STRIPE_PUBLISHABLE_KEY_PROD}",
+        "secret_key": "${STRIPE_SECRET_KEY_PROD}",
+        "webhook_secret": "${STRIPE_WEBHOOK_SECRET_PROD}",
+        "mode": "live"
+      },
+      "cloudinary": {
+        "cloud_name": "${CLOUDINARY_CLOUD_NAME_PROD}",
+        "api_key": "${CLOUDINARY_API_KEY_PROD}",
+        "api_secret": "${CLOUDINARY_API_SECRET_PROD}"
+      }
+    }
+  },
+  "test_config": {
+    "default_timeout": 10000,
+    "retry_attempts": 3,
+    "retry_delay": 1000,
+    "screenshot_on_failure": true,
+    "video_recording": false,
+    "headless_mode": true,
+    "slow_mo": 100
+  },
+  "browsers": {
+    "chrome": {
+      "name": "Chrome",
+      "version": "latest",
+      "headless": true
+    },
+    "firefox": {
+      "name": "Firefox",
+      "version": "latest",
+      "headless": true
+    },
+    "safari": {
+      "name": "Safari",
+      "version": "latest",
+      "headless": false
+    },
+    "edge": {
+      "name": "Edge",
+      "version": "latest",
+      "headless": true
+    }
+  },
+  "mobile_devices": {
+    "iphone_12": {
+      "name": "iPhone 12",
+      "width": 390,
+      "height": 844,
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.3 Mobile/15E148 Safari/604.1"
+    },
+    "samsung_galaxy_s21": {
+      "name": "Samsung Galaxy S21",
+      "width": 360,
+      "height": 800,
+      "user_agent": "Mozilla/5.0 (Linux; Android 11; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Mobile Safari/537.36"
+    },
+    "ipad": {
+      "name": "iPad",
+      "width": 768,
+      "height": 1024,
+      "user_agent": "Mozilla/5.0 (iPad; CPU OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.3 Mobile/15E148 Safari/604.1"
+    }
+  },
+  "api_endpoints": {
+    "auth": {
+      "login": "/auth/login",
+      "register": "/auth/register",
+      "refresh": "/auth/refresh",
+      "logout": "/auth/logout"
+    },
+    "products": {
+      "list": "/products",
+      "create": "/products",
+      "get": "/products/:id",
+      "update": "/products/:id",
+      "delete": "/products/:id",
+      "search": "/products/search"
+    },
+    "categories": {
+      "list": "/categories",
+      "create": "/categories",
+      "get": "/categories/:id",
+      "update": "/categories/:id",
+      "delete": "/categories/:id"
+    },
+    "orders": {
+      "list": "/orders",
+      "create": "/orders",
+      "get": "/orders/:id",
+      "update": "/orders/:id",
+      "delete": "/orders/:id"
+    },
+    "payments": {
+      "create": "/payments",
+      "get": "/payments/:id",
+      "webhook": "/payments/webhook"
+    }
+  }
+}

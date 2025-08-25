@@ -1,0 +1,269 @@
+{
+  "users": {
+    "owner": {
+      "email": "owner@posible.com",
+      "password": "owner123",
+      "role": "owner",
+      "name": "เจ้าของร้านค้า",
+      "phone": "0812345678"
+    },
+    "cashier": {
+      "email": "cashier@posible.com",
+      "password": "cashier123",
+      "role": "cashier",
+      "name": "พนักงานขาย",
+      "phone": "0823456789"
+    },
+    "admin": {
+      "email": "admin@posible.com",
+      "password": "admin123",
+      "role": "admin",
+      "name": "ผู้ดูแลระบบ",
+      "phone": "0834567890"
+    }
+  },
+  "categories": {
+    "beverages": {
+      "name": "เครื่องดื่ม",
+      "description": "เครื่องดื่มประเภทต่างๆ"
+    },
+    "snacks": {
+      "name": "ขนมขบเคี้ยว",
+      "description": "ขนมขบเคี้ยวประเภทต่างๆ"
+    },
+    "dairy": {
+      "name": "ผลิตภัณฑ์นม",
+      "description": "ผลิตภัณฑ์ที่ทำจากนม"
+    },
+    "frozen": {
+      "name": "อาหารแช่แข็ง",
+      "description": "อาหารที่เก็บรักษาด้วยการแช่แข็ง"
+    }
+  },
+  "product_statuses": {
+    "active": {
+      "name": "พร้อมขาย",
+      "description": "สินค้าที่พร้อมขายได้"
+    },
+    "inactive": {
+      "name": "ไม่พร้อมขาย",
+      "description": "สินค้าที่ไม่พร้อมขาย"
+    },
+    "out_of_stock": {
+      "name": "หมดสต็อก",
+      "description": "สินค้าที่หมดสต็อก"
+    },
+    "expired": {
+      "name": "หมดอายุ",
+      "description": "สินค้าที่หมดอายุแล้ว"
+    }
+  },
+  "products": {
+    "cola": {
+      "name": "โค้ก",
+      "description": "เครื่องดื่มโค้ก 330ml",
+      "category": "beverages",
+      "status": "active",
+      "cost_price": 15.00,
+      "selling_price_piece": 20.00,
+      "selling_price_pack": 95.00,
+      "pack_quantity": 6,
+      "min_stock": 10,
+      "current_stock": 50,
+      "expiry_date": "2025-12-31",
+      "barcode": "8850999001234"
+    },
+    "chips": {
+      "name": "มันฝรั่งทอด",
+      "description": "มันฝรั่งทอดรสเกลือ 100g",
+      "category": "snacks",
+      "status": "active",
+      "cost_price": 25.00,
+      "selling_price_piece": 35.00,
+      "selling_price_pack": 95.00,
+      "pack_quantity": 3,
+      "min_stock": 15,
+      "current_stock": 30,
+      "expiry_date": "2025-11-30",
+      "barcode": "8850999005678"
+    },
+    "milk": {
+      "name": "นมสด",
+      "description": "นมสด 1 ลิตร",
+      "category": "dairy",
+      "status": "active",
+      "cost_price": 45.00,
+      "selling_price_piece": 55.00,
+      "selling_price_pack": 105.00,
+      "pack_quantity": 2,
+      "min_stock": 5,
+      "current_stock": 20,
+      "expiry_date": "2025-09-15",
+      "barcode": "8850999009012"
+    }
+  },
+  "suppliers": {
+    "coca_cola": {
+      "name": "โคคา-โคล่า (ประเทศไทย)",
+      "contact_person": "คุณสมชาย",
+      "phone": "02-123-4567",
+      "email": "contact@coca-cola.co.th",
+      "address": "123 ถนนสุขุมวิท กรุงเทพฯ 10110"
+    },
+    "lays": {
+      "name": "เลย์ (ประเทศไทย)",
+      "contact_person": "คุณสมหญิง",
+      "phone": "02-234-5678",
+      "email": "contact@lays.co.th",
+      "address": "456 ถนนรัชดาภิเษก กรุงเทพฯ 10400"
+    },
+    "dutch_mill": {
+      "name": "ดัชมิลล์",
+      "contact_person": "คุณสมศักดิ์",
+      "phone": "02-345-6789",
+      "email": "contact@dutchmill.co.th",
+      "address": "789 ถนนวิภาวดี กรุงเทพฯ 10400"
+    }
+  },
+  "promotions": {
+    "summer_sale": {
+      "name": "โปรโมชั่นฤดูร้อน",
+      "start_date": "2025-06-01",
+      "end_date": "2025-08-31",
+      "discount_type": "percentage",
+      "discount_value": 15,
+      "min_purchase": 100,
+      "max_discount": 200,
+      "products": ["cola", "chips"]
+    },
+    "buy_one_get_one": {
+      "name": "ซื้อ 1 แถม 1",
+      "start_date": "2025-07-01",
+      "end_date": "2025-07-31",
+      "discount_type": "buy_x_get_y",
+      "buy_quantity": 1,
+      "get_quantity": 1,
+      "products": ["milk"]
+    }
+  },
+  "orders": {
+    "order_001": {
+      "order_number": "ORD-2025-001",
+      "customer_name": "ลูกค้าทั่วไป",
+      "customer_phone": "0898765432",
+      "items": [
+        {
+          "product": "cola",
+          "quantity": 2,
+          "unit_price": 20.00,
+          "total_price": 40.00
+        },
+        {
+          "product": "chips",
+          "quantity": 1,
+          "unit_price": 35.00,
+          "total_price": 35.00
+        }
+      ],
+      "subtotal": 75.00,
+      "tax": 5.25,
+      "total": 80.25,
+      "payment_method": "cash",
+      "payment_status": "paid",
+      "order_status": "completed",
+      "created_at": "2025-08-26T10:00:00Z"
+    }
+  },
+  "purchase_orders": {
+    "po_001": {
+      "po_number": "PO-2025-001",
+      "supplier": "coca_cola",
+      "order_date": "2025-08-25",
+      "expected_delivery": "2025-08-30",
+      "items": [
+        {
+          "product": "cola",
+          "quantity": 100,
+          "unit_cost": 15.00,
+          "total_cost": 1500.00
+        }
+      ],
+      "total_amount": 1500.00,
+      "status": "pending",
+      "notes": "สั่งซื้อโค้กสำหรับฤดูร้อน"
+    }
+  },
+  "test_scenarios": {
+    "low_stock_alert": {
+      "product": "milk",
+      "current_stock": 3,
+      "min_stock": 5,
+      "expected_alert": "สินค้านมสดมีจำนวนคงเหลือต่ำกว่าเกณฑ์ที่กำหนด"
+    },
+    "expiry_alert": {
+      "product": "milk",
+      "expiry_date": "2025-09-15",
+      "days_before_expiry": 7,
+      "expected_alert": "สินค้านมสดใกล้หมดอายุ"
+    },
+    "invalid_barcode": {
+      "barcode": "123456789",
+      "expected_result": "ไม่พบสินค้าที่มีบาร์โค้ดนี้"
+    },
+    "duplicate_product": {
+      "name": "โค้ก",
+      "barcode": "8850999001234",
+      "expected_result": "สินค้านี้มีในระบบแล้ว"
+    }
+  },
+  "payment_methods": {
+    "cash": {
+      "name": "เงินสด",
+      "description": "ชำระด้วยเงินสด",
+      "requires_change": true
+    },
+    "transfer": {
+      "name": "โอนเงิน",
+      "description": "โอนเงินผ่านธนาคาร",
+      "requires_change": false
+    },
+    "promptpay": {
+      "name": "PromptPay",
+      "description": "ชำระผ่าน PromptPay",
+      "requires_change": false
+    },
+    "stripe": {
+      "name": "บัตรเครดิต/เดบิต",
+      "description": "ชำระผ่านบัตรเครดิตหรือเดบิต",
+      "requires_change": false
+    }
+  },
+  "validation_rules": {
+    "product_name": {
+      "min_length": 1,
+      "max_length": 100,
+      "required": true,
+      "pattern": "^[a-zA-Z0-9\\s\\u0E00-\\u0E7F]+$"
+    },
+    "product_price": {
+      "min_value": 0.01,
+      "max_value": 999999.99,
+      "required": true,
+      "decimal_places": 2
+    },
+    "product_stock": {
+      "min_value": 0,
+      "max_value": 999999,
+      "required": true,
+      "integer_only": true
+    },
+    "email": {
+      "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+      "required": true
+    },
+    "phone": {
+      "pattern": "^[0-9]{10}$",
+      "required": true
+    }
+  }
+}

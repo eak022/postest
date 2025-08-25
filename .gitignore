@@ -1,0 +1,101 @@
+# Test Automation Gitignore
+
+# Robot Framework Reports
+reports/
+*.html
+*.xml
+*.log
+
+# Screenshots
+selenium-screenshot-*.png
+*.png
+*.jpg
+*.jpeg
+
+# Test Results
+output.xml
+log.html
+report.html
+output-*.xml
+log-*.html
+report-*.html
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE Files
+.vscode/
+.idea/
+*.sublime-*
+*.code-workspace
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Node Modules (if using Node.js for testing)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test Data (if contains sensitive information)
+test-data/
+config/local/
+.env
+.env.local
+.env.*.local
+
+# Browser Drivers
+chromedriver*
+geckodriver*
+msedgedriver*
+IEDriverServer*
+chromedriver.exe
+geckodriver.exe
+msedgedriver.exe
+
+# Test Artifacts
+artifacts/
+test-results/
+coverage/
+.coverage
+htmlcov/

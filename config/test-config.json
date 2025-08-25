@@ -1,0 +1,205 @@
+{
+  "test_execution": {
+    "timeout": {
+      "default": 10000,
+      "short": 5000,
+      "long": 30000,
+      "page_load": 15000
+    },
+    "retry": {
+      "attempts": 3,
+      "delay": 1000,
+      "backoff_multiplier": 2
+    },
+    "parallel_execution": {
+      "enabled": true,
+      "max_workers": 4
+    }
+  },
+  "browser_settings": {
+    "headless": {
+      "development": false,
+      "staging": true,
+      "production": true
+    },
+    "viewport": {
+      "desktop": {
+        "width": 1920,
+        "height": 1080
+      },
+      "tablet": {
+        "width": 768,
+        "height": 1024
+      },
+      "mobile": {
+        "width": 375,
+        "height": 667
+      }
+    },
+    "user_agent": {
+      "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      "firefox": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/121.0",
+      "safari": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+    }
+  },
+  "test_data_management": {
+    "cleanup": {
+      "after_test": true,
+      "after_suite": true,
+      "after_session": true
+    },
+    "isolation": {
+      "database": "separate_test_db",
+      "files": "unique_test_files",
+      "sessions": "unique_user_sessions"
+    },
+    "data_generation": {
+      "faker_locale": "th",
+      "unique_constraints": true,
+      "data_validation": true
+    }
+  },
+  "reporting": {
+    "screenshots": {
+      "on_failure": true,
+      "on_success": false,
+      "on_error": true,
+      "format": "png",
+      "quality": 90
+    },
+    "videos": {
+      "record": false,
+      "on_failure": true,
+      "format": "mp4",
+      "quality": "medium"
+    },
+    "logs": {
+      "console": true,
+      "network": true,
+      "performance": true,
+      "retention_days": 30
+    },
+    "export_formats": ["html", "json", "xml", "pdf"]
+  },
+  "performance_testing": {
+    "thresholds": {
+      "page_load_time": 3000,
+      "api_response_time": 1000,
+      "database_query_time": 500,
+      "memory_usage": "512MB",
+      "cpu_usage": "80%"
+    },
+    "load_testing": {
+      "concurrent_users": 100,
+      "ramp_up_time": 60,
+      "test_duration": 300,
+      "think_time": 1000
+    }
+  },
+  "security_testing": {
+    "vulnerability_scan": {
+      "enabled": true,
+      "tools": ["owasp_zap", "burp_suite"],
+      "scan_frequency": "daily"
+    },
+    "authentication": {
+      "test_invalid_credentials": true,
+      "test_session_timeout": true,
+      "test_csrf_protection": true
+    },
+    "authorization": {
+      "test_role_based_access": true,
+      "test_privilege_escalation": true
+    }
+  },
+  "accessibility_testing": {
+    "enabled": true,
+    "standards": ["WCAG 2.1 AA"],
+    "tools": ["axe-core", "wave"],
+    "checklist": [
+      "color_contrast",
+      "keyboard_navigation",
+      "screen_reader_compatibility",
+      "alt_text_for_images"
+    ]
+  },
+  "mobile_testing": {
+    "devices": [
+      {
+        "name": "iPhone 12",
+        "width": 390,
+        "height": 844,
+        "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0.3 Mobile/15E148 Safari/604.1"
+      },
+      {
+        "name": "Samsung Galaxy S21",
+        "width": 360,
+        "height": 800,
+        "user_agent": "Mozilla/5.0 (Linux; Android 11; SM-G991B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.120 Mobile Safari/537.36"
+      }
+    ],
+    "orientation": ["portrait", "landscape"],
+    "touch_events": true
+  },
+  "api_testing": {
+    "endpoints": {
+      "base_url": "http://localhost:5000/api",
+      "version": "v1",
+      "timeout": 10000
+    },
+    "authentication": {
+      "type": "bearer_token",
+      "header_name": "Authorization",
+      "token_refresh": true
+    },
+    "validation": {
+      "response_schema": true,
+      "status_codes": true,
+      "response_time": true
+    }
+  },
+  "database_testing": {
+    "connection": {
+      "test_db": "mongodb://localhost:27017/posible_test",
+      "backup_before_test": true,
+      "restore_after_test": true
+    },
+    "data_integrity": {
+      "foreign_key_constraints": true,
+      "unique_constraints": true,
+      "data_validation": true
+    }
+  },
+  "notification_settings": {
+    "email": {
+      "enabled": true,
+      "recipients": ["qa-team@posible.com"],
+      "on_failure": true,
+      "on_completion": true
+    },
+    "slack": {
+      "enabled": true,
+      "webhook_url": "https://hooks.slack.com/services/...",
+      "channel": "#qa-notifications"
+    }
+  },
+  "test_prioritization": {
+    "critical": ["payment", "authentication", "data_integrity"],
+    "high": ["product_management", "order_processing", "inventory"],
+    "medium": ["reporting", "promotions", "user_management"],
+    "low": ["ui_improvements", "performance_optimization"]
+  },
+  "regression_testing": {
+    "automated": {
+      "smoke_tests": true,
+      "critical_path": true,
+      "data_validation": true
+    },
+    "manual": {
+      "ui_verification": true,
+      "user_experience": true,
+      "cross_browser": true
+    },
+    "frequency": "after_every_deployment"
+  }
+}
